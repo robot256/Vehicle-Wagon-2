@@ -32,7 +32,11 @@ function makeGlobalMaps()
   for k,p in pairs(prototypes.get_entity_filtered({{filter="type", type="car"},{filter="type", type="spider-vehicle"}})) do
     local kc = k and string.lower(k)  -- force to lower case when looking for generic car and tank strings
     
-    if k and string.find(k,"nixie") then
+    if not p.selectable_in_game then
+      storage.vehicleMap[k] = nil  -- Winch should not interact with unselectable entities
+    elseif not getVehicleItem(k) then
+      storage.vehicleMap[k] = nil  -- No item can represent this vehicle in the wagon
+    elseif k and string.find(k,"nixie") then
       storage.vehicleMap[k] = nil  -- non vehicle entity
     elseif k == "uplink-station" then
       storage.vehicleMap[k] = nil  -- non vehicle entity
@@ -53,9 +57,9 @@ function makeGlobalMaps()
     elseif k and string.find(k,"burbulator") then
       storage.vehicleMap[k] = nil
     
-    
     elseif p.weight > maxWeight then
       storage.vehicleMap[k] = nil  -- This vehicle is too heavy
+      
       
     elseif p.type == "spider-vehicle" then
       storage.vehicleMap[k] = "loaded-vehicle-wagon-tarp"  -- All Spidertrons become tarps until we have new graphics :)
