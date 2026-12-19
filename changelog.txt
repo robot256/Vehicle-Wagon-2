@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 4.2.4
+Date: 2026-12-19
+  Bugfixes:
+    - Fixed crash when attempting to load a vehicle with no corresponding item (compatibility with "Radar Equipment" mod).
+    - Disallow loading vehicles which cannot be built by the player. Check Factorio log file for list of vehicles that can and cannot be loaded.
+---------------------------------------------------------------------------------------------------
 Version: 4.2.3
 Date: 2026-11-08
   Bugfixes:

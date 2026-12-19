@@ -91,6 +91,9 @@ function makeGlobalMaps()
     elseif k and string.find(k,"kr%-advanced%-tank") and storage.loadedWagonMap["loaded-vehicle-wagon-kr-advanced-tank"] then
       storage.vehicleMap[k] = "loaded-vehicle-wagon-kr-advanced-tank"  -- Krastorio2 Advanced Tank  
     
+    elseif k and string.find(k,"tanker") then
+      storage.vehicleMap[k] = "loaded-vehicle-wagon-tarp"  -- Tankers are not tanks
+    
     elseif kc and string.find(kc,"tank") then
       storage.vehicleMap[k] = "loaded-vehicle-wagon-tank"  -- Generic tank
     
